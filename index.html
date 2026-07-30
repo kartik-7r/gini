@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>Hi Gauri 🩷</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= LOADING SCREEN ================= -->
+  <div id="loader">
+    <div class="loader-cat">🐾</div>
+    <p class="loader-text">wrapping up something soft<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+  </div>
+
+  <!-- ================= AMBIENT LAYERS ================= -->
+  <canvas id="heart-canvas"></canvas>
+  <div id="cursor-trail"></div>
+
+  <!-- Music toggle -->
+  <button id="music-toggle" class="music-btn" aria-label="Toggle music">
+    <span id="music-icon">🎵</span>
+  </button>
+  <audio id="bg-music" loop preload="auto">
+    <source src="music/song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Progress dots -->
+  <div id="progress-dots" class="progress-dots"></div>
+
+  <main id="scenes">
+
+    <!-- ============ SCENE 1 ============ -->
+    <section class="scene active" data-scene="1" id="scene-1">
+      <div class="scene-inner">
+        <div class="cat-frame big-cat float-anim">
+          <img src="images/cat1.png" alt="cute cat" class="cat-img" onerror="handleImgError(this)">
+        </div>
+        <h1 class="font-script title-pop">Hi Gauri <span class="heart-emoji">❤️</span></h1>
+        <h2 class="font-round subtitle">I made a mistake...</h2>
+        <p class="font-body small-text">I know my words hurt you.<br>I wish I could take them back.</p>
+        <button class="btn btn-primary next-btn" data-next="2">Continue</button>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 2 ============ -->
+    <section class="scene" data-scene="2" id="scene-2">
+      <div class="scene-inner">
+        <div class="cat-frame med-cat float-anim">
+          <img src="images/cat2.png" alt="sorry cat" class="cat-img" onerror="handleImgError(this)">
+        </div>
+        <h2 class="font-script title-pop">I'm Really Sorry 🥺</h2>
+        <p class="font-body paragraph">
+          I never wanted to become the reason behind your sadness.<br><br>
+          You mean a lot to me.<br><br>
+          I know an apology cannot erase the pain, but I hope it can be the beginning of making things right.
+        </p>
+        <button class="btn btn-primary next-btn" data-next="3">Next</button>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 3 ============ -->
+    <section class="scene" data-scene="3" id="scene-3">
+      <div class="scene-inner">
+        <div class="cat-frame med-cat float-anim">
+          <img src="images/cat3.png" alt="missing you cat" class="cat-img" onerror="handleImgError(this)">
+        </div>
+        <h2 class="font-script title-pop">I Miss Your Smile</h2>
+        <div class="timeline" id="timeline-cards">
+          <div class="timeline-card" data-delay="0">
+            <span class="tl-icon">🙂</span>
+            <p>Your smile</p>
+          </div>
+          <div class="timeline-card" data-delay="1">
+            <span class="tl-icon">💬</span>
+            <p>Our chats</p>
+          </div>
+          <div class="timeline-card" data-delay="2">
+            <span class="tl-icon">😄</span>
+            <p>Your laugh</p>
+          </div>
+          <div class="timeline-card" data-delay="3">
+            <span class="tl-icon">🌸</span>
+            <p>Your kindness</p>
+          </div>
+        </div>
+        <button class="btn btn-primary next-btn" data-next="4">Next</button>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 4 ============ -->
+    <section class="scene" data-scene="4" id="scene-4">
+      <div class="scene-inner">
+        <div class="cat-frame big-cat float-anim">
+          <img src="images/cat4.png" alt="thoughtful cat" class="cat-img" onerror="handleImgError(this)">
+        </div>
+        <h2 class="font-script title-pop">If I Could Go Back In Time...</h2>
+        <p class="font-body paragraph typewriter" id="typewriter-text" data-full="I would choose kinder words. I would choose patience. I would choose understanding. Because losing your smile isn't worth winning an argument."></p>
+        <button class="btn btn-primary next-btn" data-next="5">Next</button>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 5 ============ -->
+    <section class="scene" data-scene="5" id="scene-5">
+      <div class="scene-inner">
+        <div class="cat-frame med-cat float-anim">
+          <img src="images/cat5.png" alt="hopeful cat" class="cat-img" onerror="handleImgError(this)">
+        </div>
+        <h2 class="font-script title-pop">Can I Have One More Chance?</h2>
+        <p class="font-body small-text">I promise to do better.</p>
+        <div class="choice-row" id="choice-row">
+          <button class="btn btn-primary yes-btn" id="yes-btn">YES ❤️</button>
+          <button class="btn btn-outline no-btn" id="no-btn">NO 🙈</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 6 ============ -->
+    <section class="scene" data-scene="6" id="scene-6">
+      <div class="scene-inner">
+        <div class="cat-pair">
+          <div class="cat-frame small-cat float-anim">
+            <img src="images/cat6.png" alt="happy cat" class="cat-img" onerror="handleImgError(this)">
+          </div>
+          <div class="cat-frame small-cat float-anim delay">
+            <img src="images/cat7.png" alt="happy cat" class="cat-img" onerror="handleImgError(this)">
+          </div>
+        </div>
+        <h2 class="font-script title-pop">Really? 🥹❤️</h2>
+        <p class="font-body paragraph">Thank you for giving me another chance.</p>
+        <button class="btn btn-primary next-btn" data-next="7">Continue</button>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 7 : GALLERY ============ -->
+    <section class="scene" data-scene="7" id="scene-7">
+      <div class="scene-inner wide">
+        <h2 class="font-script title-pop">Our Little Moments</h2>
+        <div class="gallery-grid" id="gallery-grid"></div>
+        <button class="btn btn-primary next-btn" data-next="8">Next</button>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 8 : REASONS ============ -->
+    <section class="scene" data-scene="8" id="scene-8">
+      <div class="scene-inner wide">
+        <h2 class="font-script title-pop">Reasons I Admire You</h2>
+        <div class="reasons-grid">
+          <div class="reason-card float-slow"><span>🙂</span><p>Your smile</p></div>
+          <div class="reason-card float-slow d1"><span>💗</span><p>Your kindness</p></div>
+          <div class="reason-card float-slow d2"><span>✨</span><p>Your honesty</p></div>
+          <div class="reason-card float-slow d3"><span>😄</span><p>Your laugh</p></div>
+          <div class="reason-card float-slow d4"><span>❤️</span><p>Your heart</p></div>
+          <div class="reason-card float-slow d5"><span>💪</span><p>Your strength</p></div>
+        </div>
+        <button class="btn btn-primary next-btn" data-next="9">Next</button>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 9 : LETTER ============ -->
+    <section class="scene" data-scene="9" id="scene-9">
+      <div class="scene-inner">
+        <h2 class="font-script title-pop">A Little Letter</h2>
+        <div class="letter-wrap" id="letter-wrap">
+          <div class="letter-paper">
+            <p class="font-letter">Dear Gauri,</p>
+            <p class="font-letter">
+              I keep replaying the moment my words hurt you, wishing I could reach back and choose different ones.
+              You didn't deserve that, and I'm sorry for the sadness I caused.
+            </p>
+            <p class="font-letter">
+              You've always been someone whose kindness and honesty made the people around you feel safe, and I hate that
+              I was the one who made you feel anything less than that. I'm learning, slowly, to think before I speak
+              and to protect your feelings the way you deserve.
+            </p>
+            <p class="font-letter">
+              I can't undo what happened, but I can promise to be more careful, more patient, and more thoughtful going forward.
+              Thank you for even reading this far.
+            </p>
+            <p class="font-letter">With hope,<br>Someone who truly regrets hurting you.</p>
+          </div>
+        </div>
+        <button class="btn btn-primary next-btn" data-next="10">Continue</button>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 10 : FINAL ============ -->
+    <section class="scene" data-scene="10" id="scene-10">
+      <div class="scene-inner">
+        <div class="cat-frame huge-cat float-anim">
+          <img src="images/cat8.png" alt="final cat" class="cat-img" onerror="handleImgError(this)">
+        </div>
+        <p class="font-body paragraph final-text">
+          No matter what happens...<br><br>
+          Thank you for every beautiful moment.<br>
+          You'll always have my respect.<br><br>
+          I'm truly sorry, Gauri(Gini💕).
+        </p>
+        <button class="heart-btn" id="final-heart-btn">❤️</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
